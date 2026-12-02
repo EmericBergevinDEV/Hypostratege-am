@@ -257,7 +257,9 @@ img {
 }
 
 .hero-photo {
-  background: linear-gradient(90deg, var(--navy), transparent 25%), url('assets/hero-entente.jpg') center/cover
+  background: linear-gradient(90deg, var(--navy), transparent 25%), url('assets/hero-entente.jpg') center/cover;
+  background: linear-gradient(90deg, var(--navy), transparent 25%),
+    image-set(url('assets/hero-entente.webp') type('image/webp'), url('assets/hero-entente.jpg') type('image/jpeg')) center/cover;
 }
 
 .actions {
@@ -522,11 +524,12 @@ img {
 
 .calculator {
   background: #fff;
-  padding: 30px;
+  padding: 36px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-  box-shadow: var(--shadow)
+  box-shadow: var(--shadow);
+  border-radius: var(--radius)
 }
 
 label {
@@ -823,7 +826,8 @@ dialog::backdrop {
   }
 
   .calculator {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
+    padding: 20px
   }
 
   .calculator output,
@@ -903,6 +907,8 @@ dialog::backdrop {
 
 .hero-photo {
   background: linear-gradient(90deg, var(--navy) 0%, rgba(7, 24, 43, .68) 16%, transparent 45%), url('assets/hero-entente.jpg') center/cover no-repeat;
+  background: linear-gradient(90deg, var(--navy) 0%, rgba(7, 24, 43, .68) 16%, transparent 45%),
+    image-set(url('assets/hero-entente.webp') type('image/webp'), url('assets/hero-entente.jpg') type('image/jpeg')) center/cover no-repeat;
   min-height: 610px
 }
 
@@ -1704,7 +1710,9 @@ footer {
 
   .production-badge {
     display: inline-block;
-    margin-top: 15px
+    margin-top: 15px;
+    max-width: 100%;
+    white-space: normal
   }
 
   .preauth-form {
@@ -1835,6 +1843,28 @@ footer {
   .contact-brand img {
     width: 250px !important;
     height: 175px !important
+  }
+}
+
+@media(max-width:360px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .hero-copy {
+    min-width: 0
+  }
+
+  .hero-brandline {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .hero-brandline h1 {
+    font-size: 40px
+  }
+
+  .preauth-intro h2 {
+    font-size: 28px
   }
 }
 
@@ -2690,7 +2720,7 @@ textarea:focus-visible {
   border-color: rgba(184, 151, 62, .8)
 }
 
-.team-card h3 {
+.team-card h2 {
   margin-bottom: .15rem;
   color: var(--royal)
 }
@@ -3066,6 +3096,11 @@ textarea:focus-visible {
 @media(max-width:760px) {
   .grid--3 {
     grid-template-columns: 1fr
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px
   }
 
   .form {
@@ -3684,9 +3719,11 @@ textarea:focus-visible {
   overflow: hidden;
 }
 
-.team-card h3 {
+.team-card h2 {
   color: var(--gold2);
   font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0;
   margin: 15px 0 5px;
   position: relative;
   z-index: 2;
@@ -3852,5 +3889,173 @@ textarea:focus-visible {
 }
 .contact aside a:hover {
   color: var(--gold2) !important;
+}
+
+/* Rythme fluide et mise en page mobile */
+:root {
+  --layout-gutter: clamp(1rem, 4.5vw, 2rem);
+  --section-spacing: clamp(3rem, 8vw, 6rem);
+}
+
+.container {
+  padding-inline: var(--layout-gutter);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero-copy {
+    order: 0;
+    min-width: 0;
+    padding: clamp(2rem, 8vw, 3.5rem) var(--layout-gutter);
+  }
+
+  .hero-photo {
+    order: 1;
+    min-height: clamp(13rem, 55vw, 22rem);
+  }
+
+  .hero-brandline {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(.75rem, 3vw, 1.25rem);
+    text-align: center;
+  }
+
+  .hero-brandline > img {
+    width: min(42vw, 11rem);
+    max-width: 100%;
+    max-height: 12rem;
+    height: auto;
+  }
+
+  .hero-brandline h1 {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-brandline h2 {
+    font-size: clamp(1.45rem, 6.2vw, 2rem);
+    margin-block: .75rem 0;
+  }
+
+  .preauth-intro h2 {
+    font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  }
+
+  .hero-copy > .eyebrow {
+    font-size: clamp(.64rem, 2.8vw, .74rem);
+    letter-spacing: clamp(.08em, 1.4vw, .16em);
+  }
+
+  .hero-copy > p:not(.eyebrow) {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .section {
+    padding: var(--section-spacing) var(--layout-gutter);
+  }
+
+  .section-title h2,
+  .rates h2,
+  .contact h2 {
+    font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  }
+
+  .niche-grid,
+  .not-do-grid,
+  .team-grid,
+  .service-grid,
+  .quote-grid,
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .niche-card img {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  .niche-card > div {
+    padding: clamp(1rem, 5vw, 1.5rem) !important;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .calculator > * {
+    min-width: 0;
+  }
+
+  .calc-layout,
+  .rates,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .member img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .team-card__photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .quote {
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .service-block {
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .contact-brand {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .contact-brand img {
+    width: min(70vw, 15rem) !important;
+    height: auto !important;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+  }
+
+  .contact-brand strong {
+    font-size: clamp(1.5rem, 7vw, 2rem) !important;
+    white-space: normal;
+  }
 }
 
